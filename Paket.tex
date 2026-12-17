@@ -1,0 +1,81 @@
+\usepackage{tikz} %Vektorenbilder
+\usetikzlibrary{positioning, shapes.geometric}
+\usetikzlibrary{external}
+\tikzexternalize[prefix=figures/]
+\usepackage[all]{nowidow} %Keine Einzelzeilen über Seitenumbrüche hinweg
+\usepackage{listings} %Rechnercode
+\usepackage{booktabs} %Tabelleformattierungwahlen
+\usepackage[a4paper, margin=2.5cm, bottom=2cm,top=2cm]{geometry} %Seitengestalt
+\usepackage{graphicx} %Bilder
+\graphicspath{{figures/}}
+\usepackage{enumitem} %Formattierung der Aufführungen
+\setlist[enumerate]{leftmargin=15pt}
+\setlist[itemize]{leftmargin=15pt}
+\usepackage{xcolor} %Farbenbestimmungen
+\usepackage{amsmath} %Gleichungen und Mathematikformattierung
+\usepackage{amssymb} %Mathezeichen und Zeichnungen
+\usepackage{subcaption} %Erstellung von Tabellengruppen mit Einzelnamen
+\usepackage{tabularx} %Formattierung von Tabellenzellen
+\usepackage{framed} %Für färbige Sphärenentfaltungen
+\usepackage[normalem]{ulem} %Zerbrechliche Durch- und Unterstriche
+\usepackage{tocloft} %Formattierung des Inhaltsverzeichnisses
+\usepackage{microtype} %Winzige Schriftbildverbesserungen
+\usepackage[hidelinks,german]{hyperref} %Für Verknüpfungen nach äußeren / inneren Inhalten
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+\usepackage{comment} %Die 'vernachlässige mich' Umgebung. Verwende NIE diese in der Eingangsformel (Präambel) und im Allgemeinen mit Vorsicht umgehen
+\usepackage{titling} %Anpassung der Titelseite
+\usepackage{titlesec} %Anpassung des Titels jedes Kapitels
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}
+  {\chaptername ~\thechapter:}
+  {10pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+%Schrift- und Spracheneinstellungen
+\usepackage{fontspec} %Schriftwahl für die jeweilige Schriftart
+\usepackage{polyglossia} %Sprachaustauschbefehle
+\usepackage[autostyle=true]{csquotes} %Sprachabhängige Zeichensetzung
+
+%Polyglossia Einstellungen
+\setdefaultlanguage{german}
+\setotherlanguage[mathfunctions=false]{russian}
+\setotherlanguage{sanskrit}
+\setotherlanguage{japanese}
+\setotherlanguage[variant=british]{english}
+
+%Schrifteinstellungen für fontspec, bestimmt für jede Schriftart, NICHT Sprache
+\defaultfontfeatures+{Path = fonts/, BoldFont=*-Bold, UprightFont=*-Regular, Extension = .ttf}
+% Hauptschriften (Deutsch)
+\setmainfont{NotoSans}[
+    Script = Latin,
+    ItalicFont = *-Italic.ttf,
+    BoldItalicFont = *-BoldItalic.ttf
+]
+\setsansfont{NotoSerif}[
+    Script = Latin,
+    ItalicFont=*-Italic,
+    BoldItalicFont = *-BoldItalic
+]
+\setmonofont{NotoSansMono}[
+    Script = Latin
+]
+% ----- Andere Schriften -----
+% Devanagari (Sanskrit)
+\newfontfamily\devanagarifont{NotoSansDevanagari}[
+    Script = Devanagari
+]
+% Cyrillic (Russisch)
+\newfontfamily\cyrillicfont{NotoSans}[
+    Script = Cyrillic,
+    ItalicFont = *-Italic.ttf,
+    BoldItalicFont = *-BoldItalic.ttf
+]
+% Hanzi (Vereinfachtes Chinesisch)
+\newfontfamily\cjkfont{NotoSansSC}[
+    Script=CJK,
+    CJKShape=Simplified
+]
+% Hangul (Koreanisch)
+\newfontfamily\hangulfont{NotoSansKR}[
+    Script = Hangul
+]

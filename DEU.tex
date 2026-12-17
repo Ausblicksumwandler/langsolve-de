@@ -1,0 +1,32 @@
+% ----- Erschaffe und durchlese Nutzungsanweisungen.pdf, bevor du fortfährst -----
+\documentclass[12pt,twoside,openany]{book}
+%Pakete und Befehle der Bequemlichkeit halber
+\input{Paket.tex}
+\input{Befehl.tex}
+
+\begin{document}
+\frontmatter
+\maketitle
+%Gottesruf
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{LARGE}
+\begin{center}
+    \textbf{\textsanskrit{ॐ श्री परमात्मने नमः}}
+\end{center}
+\end{LARGE}
+\vspace*{\fill}
+\clearpage
+\phantomsection \label{toc}
+\tableofcontents
+\include{Vorwort}
+
+\mainmatter
+\include{Einleitung} %Die Einleitung ist pro Durchfahrt (Kompilierung) einzuschließen, wegen Urheberrechts- und Bequemlichkeitsgründe
+\part{Lösungen}
+%Eine Sprache pro Kapitel. Jeweils weitere Verteilung. Verwende \appendix für Buchstaben beruhte Kapitelzählung
+
+\backmatter
+%Ungezählte Kapitel
+\include{Versuch}
+\end{document}
