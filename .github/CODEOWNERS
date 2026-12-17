@@ -1,0 +1,22 @@
+# Sprachbesitz
+
+/englisch/ @Ausblicksumwandler/english
+/hindi/ @Ausblicksumwandler/hindi
+
+# Kerndateien
+
+/DEU.tex @Ausblicksumwandler/core-maintainer
+/Vorwort.tex @Ausblicksumwandler/core-maintainer
+/Auskunft.tex @Ausblicksumwandler/core-maintainer
+/Einleitung.tex @Ausblicksumwandler/core-maintainer
+/Paket.tex @Ausblicksumwandler/core-maintainer
+/Befehl.tex @Ausblicksumwandler/core-maintainer
+/Nutzungsanweisungen.tex @Ausblicksumwandler/core-maintainer
+/Einbauanleitungen.tex @Ausblicksumwandler/core-maintainer
+/Versuch.tex @Ausblicksumwandler/core-maintainer
+/figures/ @Ausblicksumwandler/core-maintainer
+/fonts/ @Ausblicksumwandler/core-maintainer
+
+# Besitzregelschutz
+
+/.github/CODEOWNERS @Ausblicksumwandler/core-maintainer
