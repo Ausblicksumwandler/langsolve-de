@@ -1,0 +1,353 @@
+% ----- Durchfahre mit LuaLaTeX! -----
+% ----- Durchfahren erfordert die Ordner `fonts, figures' und eine lokale LaTeX-Installierung -----
+% ----- Falls du über LaTeX nichts weiß, fang mit den `Einbauanleitungen' an, um erleuchtet zu werden -----
+\documentclass[12pt,twoside]{article}
+\usepackage[all]{nowidow} %Keine Einzelzeilen über Seitenumbrüche hinweg
+\usepackage{graphicx} %Bilder
+\graphicspath{{figures/}}
+\usepackage[a4paper, margin=2.5cm, bottom=2cm,top=2cm]{geometry} %Seitengestalt
+\usepackage{enumitem} %Formattierung der Aufführungen
+\setlist[enumerate]{leftmargin=15pt}
+\setlist[itemize]{leftmargin=15pt}
+\usepackage{xcolor} %Farbenbestimmungen
+\usepackage{amsmath} %Gleichungen und Mathematikformattierung
+\usepackage{amssymb} %Mathezeichen und Zeichnungen
+\usepackage{subcaption} %Erstellung von Tabellengruppen mit Einzelnamen
+\usepackage{tabularx} %Formattierung von Tabellenzellen
+\usepackage{framed} %Für färbige Sphärenentfaltungen
+\usepackage{tocloft} %Formattierung des Inhaltsverzeichnisses
+\usepackage[normalem]{ulem} %Zerbrechliche Durch- und Unterstriche
+\usepackage{microtype} %Winzige Schriftbildverbesserungen
+\usepackage[hidelinks,german]{hyperref} %Für Verknüpfungen nach äußeren / inneren Inhalten
+\hypersetup{linkcolor=black, urlcolor=blue,colorlinks=true}
+\usepackage{titling} %Anpassung der Titelseite
+%Schrift- und Spracheneinstellungen
+\usepackage{fontspec} %Schriftwahl für die jeweilige Schriftart
+\usepackage{polyglossia} %Sprachaustauschbefehle
+\usepackage[autostyle=true]{csquotes} %Sprachabhängige Zeichensetzung
+
+%Polyglossia Einstellungen
+\setdefaultlanguage{german}
+\setotherlanguage{korean}
+\setotherlanguage{chinese}
+\setotherlanguage{japanese}
+\setotherlanguage{sanskrit}
+
+%Schrifteinstellungen für fontspec, bestimmt für jede Schriftart, NICHT Sprache
+\defaultfontfeatures+{Path = fonts/, BoldFont=*-Bold, UprightFont=*-Regular, Extension = .ttf}
+% Hauptschriften (Deutsch)
+\setmainfont{NotoSans}[
+    Script = Latin,
+    ItalicFont = *-Italic.ttf,
+    BoldItalicFont = *-BoldItalic.ttf
+]
+\setsansfont{NotoSerif}[
+    Script = Latin,
+    ItalicFont=*-Italic,
+    BoldItalicFont = *-BoldItalic
+]
+\setmonofont{NotoSansMono}[
+    Script = Latin
+]
+% ----- Andere Schriften -----
+% Devanagari (Sanskrit)
+\newfontfamily\devanagarifont{NotoSansDevanagari}[
+    Script = Devanagari
+]
+% Hanzi (Vereinfachtes Chinesisch)
+\newfontfamily\cjkfont{NotoSansSC}[
+    Script=CJK,
+    CJKShape=Simplified
+]
+% Hangul (Koreanisch)
+\newfontfamily\hangulfont{NotoSansKR}[
+    Script = Hangul
+]
+
+%Titel mit Untertitel
+\pretitle{\begin{center}
+    \includegraphics[trim=0cm 10cm 0cm 10cm,clip,width=0.5\textwidth]{Kang.jpg}\\ [1cm]
+    \Huge\bfseries}
+\posttitle{\end{center}}
+\title{Löseraufbau}
+\author{Ojas Ameet Sevekar \\ \textsanskrit{ओजस अमित सेवेकर}}
+\date{10/12/2026}
+
+%Absatzformattierung
+\setlength{\parskip}{0.75em plus 0.1em}
+\setlength{\parindent}{0pt}
+%Formattierung des Inhaltsverzeichnisses
+%\setlength{\cftbeforesecskip}{0.5em plus 0.2em}
+\setlength{\cftbeforesubsecskip}{0.25em plus 0.1em}
+%Farbebestimmungen
+\definecolor{sampler}{rgb}{0.63, 0.79, 0.95}
+\definecolor{ruler}{rgb}{0.9, 0.6, 0.6}
+\definecolor{mathset}{rgb}{0.6, 0.9, 0.6}
+\colorlet{intro}{brown}
+%Neue Befehle und Umgebungen
+\newcommand*{\bt}[1]{\textbf{#1}}
+\newcommand*{\ut}[1]{\uline{#1}}
+\newcommand*{\itt}[1]{\textit{#1}}
+\newcommand*{\vm}[1]{\boldsymbol{#1}}
+\newenvironment{example}{\def\FrameCommand{\colorbox{sampler}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+\newenvironment{syntax}{\def\FrameCommand{\colorbox{ruler}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+\newenvironment{setdef}{\def\FrameCommand{\colorbox{mathset}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+
+\begin{document}
+\begin{titlepage}
+\maketitle
+\end{titlepage}
+\tableofcontents \clearpage
+
+\section{Einleitung} \label{sec:deein}
+Diese Unterlage enthält einen kurzen Übersicht der zur Erarbeitung des Lösers eingesetzten Verfahren. Der Zweck ist eine Einleitung der Hauptgrundlagen und Gestaltungsentscheidungen, die in diesem Rahmen verwendet worden sind, sodass  Beiträge machen wollende Schriftsteller/innen fördert sein dürften. Hier werden drei Hauptsäulen berücksichtigt:
+\begin{enumerate}
+\item Gebilde des verwendeten \LaTeX{}-Codes
+\item Nennungs- und Anwendungsweisen
+\item GitHub Repository-Gebilde
+\end{enumerate}
+Verständnis dieser Säulen ist unerlässlich, um dem Löser beitragen zu können. Die folgliche Vereinheitlichung führt auch dazu, dass die Aktualisierungsleichtigkeit und Größe des Lösers ganz getrennt voneinander bleiben, und gestattet zukunftsweisende Zusammenarbeit.
+
+Ein angemessener Ausgangspunkt ist der Belang und Notwendigkeit von \LaTeX{} im Rahmen der Löserentwicklung. Wenn Interesse nur über die anschließende Umsetzung besteht, sollte man zu \autoref{sec:degef} durchblättern.
+\section{Typografie und LaTeX} \label{sec:detyp}
+Jede Schriftsprache ist durch eine Menge sichtbare Buchstaben verfasst, die strategisch auf einen Hintergrund (wie ein Blatt Papier) angeordnet werden, und die laut den entsprechenden  Sprachregeln gedeutet werden. Die Anordnung dieser Buchstaben müssen daher einigen Regeln  folgen, die manchmal unbedingt  und manchmal der Klarheit halber  benötigt sind:
+\begin{example}
+Das\,Ende / Das\! Ende / Das Ende
+\end{example}
+Das oben dargestellte Beispiel lässt die Wirkung  Leerraums klarstellen. Das letzte \enquote{Das Ende} sieht am besten aus, während andere immer ein bisschen oder ganz \enquote*{unpassend} wirken. Dieses Beispiel veranschaulicht  einen winzigen Teil des Bereichs namens \enquote{Typografie}, der sich ungefähr als \itt{Die Kunst, die sich mit der Untersuchung von  passenden Zeichenanordnungen auf einen Bildschirm beschäftigt, sodass sie sowohl ihren Zweck befriedigen als auch Verzierung dienen können} bestimmen lässt.
+
+Gute Typografie bemerkt niemand, aber schlechte Beispiele werden bald schmerzhaft auffällig, deshalb betrifft sie  jede/n wahre/n Schriftsteller/in. Mit Bezug auf Rechner geht das um die Art, Größe, zwischen liegenden Leerraum, Gewicht und Neigung von Schriften unter anderem, die alle unter \itt{font features} (Schriftzubehören) eingeschlossen sind. Eine \itt{font} (Schriftart) weist hier auf eine Versammlung verschiedener ähnlicher Buchstaben. Ein guter \href{https://studyflix.de/allgemeinwissen/schriftanwendung-8562}{kurzer} und \href{https://media.ccc.de/v/2024-328-schriften-und-typografie-wie-funktionieren-die-eigentlich-}{ausführlicher} Überblick von Typografie.
+
+Zwar ist Typografie unverzichtbar, aber  Schriftsteller/innen wollen hauptsächlich ihre Energie auf ihre Geschichten richten, anstatt diese auf ein großes Nebenfeld zu vergeuden. Angesichts dieses Vorrangs behandeln Rechnerschriften die meisten Nebenbestimmungen wie Absatzabstand, Überschriften, Zeilenabstand, Einrückungen\ldots von selbst, ohne dass Nutzer/innen sich darum kümmern müssen. Textverarbeitungsprogramme wie \itt{Microsoft Word} erlauben bequem die Erstellung schöner und stilistisch beständiger  Unterlagen, aber verlangen dafür einige Opfer.
+
+Alle, die  \itt{MS-Word} benutzt haben, wissen die damit verbundenen Formattierungsschwierigkeiten, wenn es um vollständige Unterlagen geht: Jeder Anteil muss von Hand bestimmt werden, und manche Anteile benehmen sich irre. Bilder fliegen an unerwartete Stellen, Tabellenzeilen können wegen Seitenumbrüchen getrennt werden und  keine Untertitel besitzen, Der Inhaltsverzeichnis lässt sich schwer erschaffen, Es dürfen keine innerlichen Kapitelverknüpfungen bestehen, Schriftartänderung erfordert  ausdrückliche Textauswahl usw. Einige dieser Rückschläge wirken tödlich für längere Unterlagen wie Bücher: Zum Beispiel, falls die Erklärung einer Grundlage irgendwoanders liegt, dürfen Leser/innen keine einfache Verknüpfung nutzen, ansonsten müssen selber nach der verantwortlichen Seite suchen und zurückkehren.
+
+Der Nützlichkeit halber sind einige Zubehöre für diesen Löser unerlässlich:
+\begin{enumerate}
+    \item Schriftarttypografie und automatische sprachabhängige Schriftartauswahl
+    \item Mathezeichen
+    \item Kapitelverknüpfungen und Steurungs-, Verarbeitungsbequemlichkeit
+    \item Formattierung von Tabellen, Bildern und Beispielen
+    \item Beständige und Geschichtete Formattierungverhaltenssteuerung
+    \item Bequeme und Beständige Herstellungswiederholbarkeit
+\end{enumerate}
+Manche dieser Ziele sind entweder schwerfällig oder gar nicht durch übliche Textverarbeitungsprogramme erreichbar. Dahingegen erzielt \LaTeX{} die alle und mehr bequem und einwandfrei. Das ist keine einfache Vermutung, da ich meine ersten drei Sprachen auf \itt{MS-Word} gelöst habe.
+
+Kurzgesagt ist \LaTeX{} ein Typografie-System, das auf bestimmte Weisen geschriebene Textdateien (.txt) in schön formattierten pdf-Dateien automatisch verwandelt. Dazu verwendet es seinen eigenen \TeX-Kompilierer, der die Textdatei (als \itt{LaTeX Quelldatei} bezeichnet) kompiliert. Eine Textdatei wird eine Quelldatei (.tex), als ihre Dateiendung manuell geändert wird. Nachdem die Kompilierung (Durchfahrt) erfolgreich ist, entsteht die pdf-Datei mitsamt einiger anderen Systemdateien. Systemdateien behalten einen Blick über wichtige Grundlagen wie Verweise, Kapitelzahlen, Bildzahlen usw. und verringern auch noch die Durchfahrtzeit zu nachfolgenden Durchfahrten.
+
+Jede \LaTeX{} Unterlage ist mindestens zweimal zu durchfahren: Zum Ersten zur Erstellung aller Systemdateien, und danach zum Lesen der Systemdateien und anschließende Erstellung des Inhaltsverzeichnisses oder Durchnummerierung aller Kapitel, zum Beispiel. Eine Verarbeitung der Quelldatei verursacht Änderungen in der pdf-Datei nur dann, als sie gespeichert und durchfahren wird.
+
+Zwar ist \LaTeX{} für Typografie gemeint, aber es ähnelt  einer Programmiersprache. Jede Stilauswahl muss ausdrücklich durch Befehle bestimmt werden, die immer durch einen Rückschrägstrich (\verb|\|) anfangen. Je nach wie genau Nutzer/innen die Formattierung steuern wollen, stehen ihnen eine breite Auswahl verschiedener Befehle zur Verfügung. Nur Grundbefehle, als \itt{primitives} genannt, sind unmittelbar durch \TeX{} ausführbar. Jede Formattierung ist zwar durch eine bestimmte Ordnung von \itt{primitives} möglich, aber die entsprechende Ordnung pro Ziel herauszufinden ist eine  schwerfällige Aufgabe, die Vertrautheit mit dem \TeX-Kompilierer gebietet.
+
+Um dieses Hindernis zu umgehen, lässt \LaTeX{} seine Nutzer/innen \enquote{Pakete} bestimmen, die eine Versammlung selbst geschriebener Befehle enthalten. Als ein Paket in einer Quelldatei aufgerufen ist, stehen all seine Befehle in der gesamten Unterlagedatei zur Verfügung. Das heißt, nur einmal haben einige den Schmerz erlitten, der mit der Lösung dieser Aufgaben immer verbunden ist, und die daraus folgenden Lösungen  durch diese Pakete bereitgestellt. Diese heldenhaften Krieger/innen verdienen es, gedankt zu werden.
+
+Jede \LaTeX-Hauptquelldatei beginnt immer mit der Erklärung der \itt{document class} (Unterlageart), nachdem  alle Pakete und Benutzer bestimmten Befehle (falls zutreffend) geladen sind. Umgebungen sind Bereiche, wo sich die Formattierung von den Haupteinstellungen unterscheidet, und müssen ausdrücklich angefangen und beendet werden. Den Unterlageinhalt umfasst immer  die \itt{document} Umgebung.
+
+Eine Zerteilung der Hauptquelldatei in leichteren Unterdateien für einfachere Bearbeitung ist auch möglich. Unterdateien können der Hauptquelldatei durch die Befehle \itt{include/input} angeschlossen werden. Obwohl alle Unterdateien auch die .tex Dateiendung besitzen, lässt sich lediglich die Hauptquelldatei durchfahren.
+
+Diese Erklärung über  \LaTeX{}  reicht im Löserrahmen  aus. Als Nächstes sind wichtige Eigenheiten des Lösers betrachtet, deren Wissen sowohl  dessen Benutzung als auch insbesondere dessen Aktualisierung nützt.
+\section{Wichtige Pakete und Befehle} \label{sec:degef}
+Dieser Löser braucht den zweimaligen Aufruf des \bt{LuaLaTeX}-Kompilierers mit Modus \texttt{-shell-escape} (für Paket \enquote{tikzexternalize} erforderlich), um erfolgreich aufgebaut zu werden.  Beschreibungen aller anderen zum Löseraufbau verwendeten Pakete sind an deren Ladungsort im Quellcode zu finden, und werden nicht wiederholt. Ist mehr Auskunft über \LaTeX-Kompilierung gewünscht, soll Kapitel 2 der \texttt{Einbauanleitungen} durchlesen werden.
+
+Die aus der Aussicht eines/r Schriftstellers/in wichtigsten Pakete sind \texttt{polyglossia} und \texttt{fontspec}, die Spracheneinstellungen beziehungsweise Schriftarteinstellungen verstellen und steuern. Wenn eine neue Sprache und/oder Schriftart dem Löser hinzuzufügen ist, muss an die amtlichen Dokumentationen dieser Pakete verwiesen werden. \itt{Hinweis:} Es ist nicht unbedingt erforderlich, dass jede neue Sprache ihre eigene Schriftart bestimmt bekommt.
+\subsection{Schriften und Schriftarten}
+Alle Schriftarten sind durch den \texttt{fontspec} Befehl:
+\begin{syntax}
+ \verb|\newfontfamily\(Schrift)font{(Schriftartname)}[(Wahlen)]|
+\end{syntax}
+zu bestimmen. Jede Schriftart soll immer mit ihrem \enquote{Schrift}name (alle Kleinbuchstaben) bestimmt werden, wie es Seite 38 in der Dokumentation von \texttt{fontspec} anweist, und nie durch die Sprache, um wiederholte Bestimmungen zu vermeiden. Grundsätzlich soll keine Schriftart bestimmt werden, solange keine Durchfahrt- oder Buchstabenanzeigefehler bei der Verwendung von \texttt{polyglossia} Sprachbefehlen auftreten. Der nach der Entfernung der nach dem \enquote*{-} Zeichen stehenden Buchstaben übriggebliebene Schriftartdateiname ohne sein letztes \enquote*{-} ist der \enquote{Schriftartname}.
+
+Es kommen $3$ Haupt\enquote{wahlen} in Frage bei der Bestimmung einer Schriftart:
+\begin{setdef}
+\begin{tabular}{c}
+Script = (Schrift),\\\hline ItalicFont = *-Italic,\\\hline BoldItalicFont = *-BoldItalic
+\end{tabular}
+\end{setdef}
+wo \enquote{Schrift} seinen durch Seite 38 der \texttt{fontspec} Dokumentation bestimmten Name annimmt. Je nach der Verfügbarkeit von \itt{Italics} oder \itt{\bt{BoldItalics}} für die gewählte Schriftart können diese Wahlen entfallen. Die \enquote{Regelmäßig} und \enquote{\bt{Fett}} Wahlen sind global bestimmt, und verlangen daher zumindest, dass deren entsprechenden Schriftartdateien (.ttf) dem \itt{fonts} Ordner hinzugefügt sind, als eine neue Schriftart zu bestimmen ist. Der Vereinheitlichung und Vereinfachung halber sind keine \texttt{OpenType} (.otf) Schriftartdateien gestattet.
+
+Dieser Löser setzt die Schriftartfamilie \enquote{NotoSans} ein, deshalb sind alle Schriftartdateien laut dem Muster:
+\begin{syntax}
+NotoSans + (Nachsilbe)
+\end{syntax}
+benannt. \autoref{tab:desash} zeigt einige Nachsilben mit den dadurch unterstützbaren Schriften. All diese Schriftarten  sind auf \href{https://fonts.google.com/?query=noto+sans+&preview.script=Latn&preview.lang=pl_Latn}{Google Noto Schriften} umsonst erhältlich.
+\begin{table}[bth]
+    \centering
+    \begin{tabular}{|m{3cm}|m{6cm}|c|}
+        \hline \bt{Schrift} & \bt{Sprachen} & \bt{Nachsilbe}\\\hline
+        Latein & Deutsch, Englisch, Französisch, Polnisch, Spanisch, Italienisch, Ungarnisch\ldots & -\\\hline
+        Griechisch & Griechisch & -\\\hline
+        Kyrillisch & Russisch, Ukrainisch\ldots & -\\\hline
+        Devanagari & Sanskrit, Hindi, Marathi\ldots & -, Devanagari\\\hline
+        Hangul & Koreanisch & KR\\\hline
+        Kanji, Hiragana, Katakana & Japanisch & SC, (TC)\\\hline
+        Hanzi & Chinesisch & SC, (TC)\\\hline
+        Thai & Thai & Thai\\\hline
+        Bengali & Bengali & Bengali\\\hline
+        Tamil & Tamil & Tamil\\\hline
+        Kannada & Kannada & Kannada\\\hline
+    \end{tabular}
+    \caption{Schriftartdateien mit den dadurch unterstützten Schriften}
+    \label{tab:desash}
+\end{table}
+
+Nachdem eine Schriftart bestimmt ist, können im Grunde Buchstaben aller diese Schriftart benutzenden Sprachen dargestellt werden, aber sprachabhängige Sprach- und Anführungsbefehle sind nur mit einer \texttt{polyglossia} Sprachbestimmung verfügbar. Der Bestimmungsbefehl lautet:
+\begin{syntax}
+\verb|\setotherlanguage[(Wahlen)]{(Sprache)}|
+\end{syntax}
+wo  \enquote{Sprache}  eine der durch Seite 5 der \texttt{polyglossia} Dokumentation angegebenen Eingaben verlangt. Falls eine Spracheingabe \textcolor{red}{rot} ist, gibt es zusätzliche Wahlen dafür, die  durch die entsprechende Verknüpfung erkundet werden können. \itt{Kursive} Wahlen sind dabei voreingestellt, und lassen sich neu bestimmen. Wenn keine Neubestimmung nötig ist, dürfen die Quadratklammern entfallen.
+
+\bt{Hinweis:} \textcolor{red}{\itt{Babel shorthands}} sind \bt{\ut{NIMMER}} einzusetzen. Schreib alle \itt{Unicode}-zeichen unmittelbar durch die entsprechende Tastatur: \{ß\} statt \{"s\}.
+
+\texttt{polyglossia} erläutert Sprachbefehle auf Seite 13 im Abschnitt \itt{recommended commands}. Dadurch kann man auf die neue Sprache binnen der Umgebung \texttt{document} schreiben:
+\begin{example}
+\textkorean{양은 달리고 싶어 한다} - \textchinese{这只羊想跑} - \textsanskrit{भेड़ दौड़ना चाहती है।} - \textjapanese{私の村}
+\end{example}
+Dieselben Schrift und Anführungsart benutzende Sprachen müssen nicht eigenständig bestimmt werden: eine davon kann für beide die Verantwortung übernehmen. Wenn dieser Kniff Anwendung findet, muss die unter der Obhut der anderen liegende Untersprache mit einer \% Anmerkung  der Obersprachebestimmungszeile (\verb|\setotherlanguage|) hinzugefügt werden, sodass sich ihr Dasein nicht tarnt.
+\subsection{Einige Gestaltungsentscheidungen}
+Einige Bestimmungen sind schon nach dem Lösergeist  gemacht worden, und sollen angemessen verwertet werden. \autoref{tab:dege} zählt diese auf. *Dabei ist \verb|\texttt|  nicht neu bestimmt.
+\begin{table}[bth]
+\centering
+\begin{subtable}{\textwidth}
+\centering
+\begin{tabular}{|c|m{8.5cm}|}
+	\hline \bt{Neubefehl} & \bt{Aufgabe}\\\hline
+	\verb|\ut{}| & Unterstrichene Zeichen\\\hline
+	\verb|\bt{}| & Fettzeichen\\\hline \verb|\itt{}| & Kursive Zeichen\\\hline
+	\verb|$\vm{}$| & \itt{Boldsymbol} - Matrixschreibweise. Erfordert Mathematikmodus\\\hline
+	\texttt{intro} & Schlüsselwort für die Farbe \enquote{braun}\\\hline
+    \verb|\texttt{}| & *Texteingabe für Mathematikumgebungen\\\hline
+\end{tabular}
+\end{subtable}
+\begin{subtable}{\textwidth}
+\centering
+\begin{tabular}{|c|m{8cm}|}
+\hline \bt{Neuumgebung} & \bt{Aufgabe}\\\hline
+	\texttt{example} & Blaukasten für allgemeine Beispiele\\\hline
+	\texttt{syntax} & Rosakasten für Muster / Grundregeln\\\hline
+	\texttt{setdef} & Grünkasten für [die Vollbestimmung von Mengen / höchstwichtige und gründliche Beispiele]\\\hline
+\end{tabular}
+\end{subtable}
+\caption{Gestaltungsentscheidungen}
+\label{tab:dege}
+\end{table}
+
+Alle Neuumgebungen richten deren Inhalt automatisch in der Mitte aus. Oft wirken Tabellen der \texttt{tabular} Umgebung, deren Spaltenbreite sich durch die Wahl \enquote{m\{(cm)cm\}} beschränken lässt, in diesen färbigen Kästen hilfreich. Die Gesamtspaltenbreite solcher Tabellen soll vorzugsweise 15cm nicht überschreiten, ansonsten erreichen Buchstaben zu eng an die gestatteten Seitengrenzen, und \LaTeX{} beschwert sich darüber.
+
+Einige Warnungen:
+\begin{itemize}
+    \item Benutze keine Umgebungen binnen Abschnittbefehle. \begin{example} \verb|\subsection{\begin{Large} Deutsch \end{Large}}| ist nicht gestattet!\end{example}
+    \item Nur durch \texttt{csquotes} Paketbefehle wie \verb|\enquote{Worte}| können sprachabhängige Anführungszeichen auftreten. Die Anführungsart ist als eine [(Wahl)] in  \verb|\setotherlanguage|  eingestellt
+    \item Nicht alle \LaTeX-Warnungen verdienen Auflösung. Sei vernünftig
+\end{itemize}
+\section{Lösergebilde und Dateinennungsschreibweise} \label{sec:delgds}
+Jede Hauptsprachdatei ist  der  Hauptquelldatei durch \verb|\include| angeschlossen, und ähnlicherweise sind Abschnittdateien ihrer entsprechenden Hauptsprachdatei durch \verb|\input| angeschlossen. Benutzer dürfen alle für sich unnötigen Sprachen von der Hauptquelldatei mit dem \LaTeX-Anmerkungszeichen \% entfernen, bevor sie die Hauptquelldatei durchfahren lassen, um die  Unterlagelänge zu verringern.
+
+\bt{\ut{Jeder}} Ordner-/Dateiname in diesem ganzen Vorhaben muss \ut{immer} auf \itt{ASCII}-Zeichen geschrieben werden, was bedeutet, dass lediglich  englische Buchstaben  zu verwenden sind. Diese Einschränkung besteht wegen  Rechnerentwicklungsgeschichte, und vermeidet  unerwartete Dateinennungstörungen auf ältere Rechner. Falls eine Sprache nicht-\itt{ASCII} Schriften benutzt, soll deren Hauptsprachdatei  eine passende \itt{ASCII}-Umschreibung erhalten: \textsanskrit{मराठी} - \enquote{Marathi}.
+
+Jede Hauptsprachdatei mitsamt all ihrer Abschnittdateien sind in einem Ordner zusammengebunden, der den deutschen Namen (alle Buchstaben kleingeschrieben) der entsprechenden Sprache trägt. Wenn dieser Name Umlautbuchstaben verlangt, sind diese einfach ohne deren Umlaut zu schreiben:
+\begin{example}
+    franz(o)sisch, rum(a)nisch, t(u)rkisch
+\end{example}
+Eine kurze Erklärung zu \href{https://schulminator.com/de/fach/informatik/unicode}{Unicode- und ASCII-Textcodierung} für die Neugierigen.
+
+Die Abschnittnennungsschreibweise lautet:
+\begin{syntax}
+    (Sprachschlüssel) + (Abschnittschlüssel) + .tex
+\end{syntax}
+wo beide Anteile kleingeschrieben sind. \enquote{Sprachschlüssel} leiten sich aus den \bt{\itt{BCP-47}} Schlüsselbestimmungen ab, die  \texttt{polyglossia} von Seite 8 bis 12 aufzählt. In jedem Fall ist immer die einfachste Wahl ohne \enquote{-} Zusätze zu treffen.  Die \texttt{hyperref}-Kennzeichnung eines neuen Sprachkapitels ist gleich dessen Sprachschlüssel. \enquote{Abschnittschlüssel} entsprechen einem der $6$ immer vorkommenden Hauptabschnitte jeder Sprache, und sind in \autoref{tab:deabsl} aufgezählt.
+\begin{table}[bth]
+    \centering
+    \begin{tabular}{|c|m{9cm}|}
+        \hline \bt{Schlüssel} & \bt{Beschreibung}\\\hline
+        \texttt{btar} & Buchstaben und Aussprache (auf Wunsch)\\\hline
+        \texttt{nenn} & Die Nennworteinheit und ihre Zubehöre\\\hline
+        \texttt{ttkw} & Die Tätigkeitswortkette und ihre Eigenschaften\\\hline
+        \texttt{vswt} & Verhältniswörter\\\hline
+        \texttt{satz} & Die Satzeinheit und Satzarten\\\hline
+        \texttt{soba} & Besondere Eigenheiten der Zielsprache\\\hline
+        \texttt{abnn} & Letzte Anmerkungen und Verweise\\\hline
+    \end{tabular}
+    \caption{Abschnittschlüssel}
+    \label{tab:deabsl}
+\end{table}
+
+Eine Veranschaulichung dieser Schreibweise für \enquote{Isländisch}:
+\begin{example}
+isnenn.tex; isttkw.tex; isvswt.tex; issatz.tex; issoba.tex; isabnn.tex
+\end{example}
+mit der Sprachkapitelkennzeichnung als: \verb|\label{chap:is}|
+
+Falls irgendwelche Sprache im unwahrscheinlichen Fall einen Abschnitt außer den oben Genannten verdient, darf er mit seinem eigenen Abschnittschlüssel auftreten, angenommen dass sein erster  Absatz dessen Erfordernis begründet.
+
+Um die Abschnitt- und Tabellenkennzeichnung über alle Sprachkapitel hinweg zu vereinheitlichen, gilt die folgende Schreibweise:
+\begin{enumerate}
+    \item Alle Abschnittkennzeichnungen gleichen deren Dateinamen ohne die entsprechende \enquote{.tex} Dateiendung. Zum Beispiel: \verb|\label{sec:isnenn}|
+    \item Abschnittkennzeichnungen müssen unmittelbar nach  \verb|\section| stehen
+    \item Es gibt keine Kennzeichnungen für Unterabschnitte und niedrigere Kapitelteile
+    \item Tabellenkennzeichnungen folgen dem Muster:\begin{syntax}
+    (Abschnittkennzeichnung) + T + (Tabellenzahl)\end{syntax} 
+\end{enumerate}
+Die \enquote{Tabellenzahl} weist auf die  Auftrittsreihenfolge hin, wobei die erste Tabelle in einem Abschnitt die Zahl $1$ bekommt. Das heißt, die vierte Tabelle für \enquote{Isländisch} im Abschnitt \enquote{vswt} würde die Kennzeichnung \verb|\label{tab:isvswtT4}| erhalten. Wenn es um \enquote*{tikz} Abbildungen geht, ersetzt das T ein Z: \verb|\label{fig:isvswtZ4}|.
+
+Einige Vermerke und Räte:
+\begin{example}
+    \begin{enumerate}
+        \item Benutze  \verb|\autoref| oder \verb|\ref|, um auf Abschnitte und Tabellen zu verweisen
+        \item \LaTeX{} betrachtet wiederholende Leerzeichen oder einen einzigen Zeilenumbruch zwischen Wörtern als genau ein Leerzeichen
+        \item Absätze sind durch eine völlig leere Linie ($2$ Zeilenumbrüche) voneinander getrennt
+        \item Die durch \verb|\setsansfont| geladene Schriftartfamilie   ist eigentlich  \itt{NotoSerif}, da  \itt{NotoSans} die Hauptschriftartfamilie ist
+        \item Eine gute Faustregel für die \itt{Mono}  (\verb|\texttt|) und \itt{Serif} (\verb|\textsf|) Schriftarten: Nur deutsche Buchstaben sind anzeigbar
+        \item Falls sich nicht-\textit{ASCII} Eingaben in einer Mathematikumgebung befinden, ist \verb|\text{\text(Sprache){Eingabe}}| einzusetzen
+        \item Abschnittbefehle wie  \verb|\subsection| nehmen zwei Eingaben:  \{Abschnittname\}, [\verb|\tableofcontents|-Name]. Keine Befehle sind  [hier] erlaubt, obgleich Sprachaustausch durch \verb|\text(Sprache)|  \{hier\} gestattet ist. Wenn \{Befehle verwertet sind\}, [verlangt eine deutsche Eingabe]
+        \item \enquote*{Unterunterabschnitte} tauchen nie im Inhaltsverzeichnis auf
+    \end{enumerate}
+\end{example}
+\section{GitHub Repository-Gebilde} \label{sec:degit}
+\bt{Git} ist eine Art Dateibuchhaltungsprogramm, das einen Überblick über Dateiänderungen und deren Verursacher seit einem bestimmten Anfangszeitpunkt  behält. Es ist dadurch auch möglich, ältere Dateifassungen wiederherzustellen, und verschafft eine Sicherheitsmaßnahme gegen schädliche oder ungewollte Dateiänderungen. \bt{GitHub} ist ein online auf \bt{Git} beruhter Softwareentwicklungsraum, der  als Dateispeicher für diesen Löser benutzt ist, und sowohl versorgt ihm  Sicherheit als auch ermöglicht, dass Fremde aus aller Welt ihm beitragen können.
+
+Zwar ist der Anfangslernaufwand für sowohl \LaTeX{} als auch \bt{GitHub} hoch, aber beide davon sind hervorragende \itt{Open-Source} Werkzeuge, die in dieser Rechner gestützten Welt einem sicherlich hilfreich wirken würden. Zusammen erlauben sie  Zusammenarbeit unter Leuten aus aller Welt, was sich im Löserrahmen vorteilhaft rechnet. Deshalb ist es gebeten, dass die nächsten Unterabschnitte auch ertragen werden, obschon sie Kopfschmerz verursachen können.
+\subsection{Nutzer/innen}
+Ein/e bloße/r Nutzer/in braucht kein \bt{GitHub} Konto, um den Löser zu erlangen. 
+\begin{enumerate}
+\item Lade den ganzen \itt{Repository} als eine .zip Datei durch die \texttt{Code} Taste (grünen Knopf) herunter, und pack alles auf deinem Rechner aus
+\item Eröffne \texttt{DEU.tex} (Hauptquelldatei) und mache alle unnötigen Sprachzeilen mit einem \% Zeichen vor \verb|\include| zunichte
+\item Durchfahre die Hauptquelldatei gemäß den in \autoref{sec:degef} aufgezählten Schritten. Die erstellte pdf Datei steht nutzungsbereit
+\end{enumerate}
+\subsection{Mitwirkende}
+Ein/e Mitwirkende/r muss ein \bt{GitHub} Konto besitzen, und zumindest zweisprachig sein. Es gibt zwei Arten Mitwirkende, und beide besitzen ihre eigenen Rollen:
+\begin{itemize}
+    \item \textit{Urschriftsteller/in}: Der/die Instandhaltungsverantwortliche/r (kann eine Gruppe sein) einer bestimmten Ausblicklösung
+    \item \textit{Unterschriftsteller/innen}: Mitwirkende, die einem Löseranteil beigetragen haben. Diese Bezeichnung schließt sowohl gelegentliche als auch häufige Mitwirkende ein
+\end{itemize}
+Noch mal: Diese Bezeichnungen gelten  \ut{pro Sprachkapitel}, und sind in der Regel anders für jedes. Ein Mensch kann also ein Mitglied beider Arten sein, aber nur einer Art binnen einer Ausblicklösung.
+
+Unterschriftsteller/innen und der/die Urschriftsteller/in (angenommen dass ich schon ersetzt bin) werden in der \itt{Organisation} \bt{Ausblicksumwandler} in den \itt{Teams} aller Sprachen, die sie kennen, eingelegt werden. Das heißt, ein  Spanisch und Deutsch wissender Mitwirkender befindet sich gleichzeitig in beiden dieser Sprach\itt{teams}.
+
+Das Aktualisierungsvorgehen lautet:
+\begin{enumerate}
+    \item Jemand empfiehlt eine Änderung  in irgendwelcher Ausblicklösung mittels eines \itt{pull request} (PR). Dieser Mensch muss kein \itt{Organisation}smitglied sein
+    \item Die Sprach\itt{teams} der Mittel- und Zielsprache: in diesem Fall \enquote{de, (Sprachschlüssel)} müssen die Änderungen durchsehen und anschließend denen zustimmen
+    \item Nachdem beide \itt{Teams} einem \itt{PR} zugestimmt haben, überprüfe  ich am Ende alles, und lasse die Änderungen mit dem Hauptzweig \texttt{main} entweder zusammenführen oder zusammenführbar werden. Das ist eine Sicherheitsmaßnahme: ich werde nichts gründlich durchgehen oder hinterfragen (es sei denn jemand meine eigenen Lösungen ändern will)
+    \item Durch \itt{Team}mitglieder vorgeschlagene Änderungen müssen durch ein anderes Mitglied desselben \itt{Team}s überprüft werden, da niemand seiner/ihrer eigenen Änderung zustimmen kann. Ich unterliege selber dieser Regel, und muss auf die angemessenen Zustimmungen abwarten, wenn ich etwas in \texttt{main} ändern will
+\end{enumerate}
+\ut{Weil zurzeit  die Sprach\itt{teams} klein sind,  kann  dieses Vorgehen teilweise   abweichen. Das ist aber der endgültige Plan.} Obzwar die Regeln umfassend sind, befriedigt jede zweisprachige Zustimmung gleichzeitig die \texttt{Mittel-/Ziel-} sprachbedingungen. Fehlervermeidung kann und soll daher nicht einfach den Regeln überlassen werden.
+
+Änderungen sind ungefähr so zu empfehlen:
+\begin{enumerate}
+    \item \itt{Fork} (Stell wiederher) das \itt{Repository} \texttt{Ausblicksumwandler/langsolve-de}
+    \item Lade  (\itt{clone}) den \texttt{main} Zweig herunter und bearbeite die angemessenen Quelldateien
+    \item Durchfahre lokal mittels \bt{LuaLaTeX}, und behebe auftauchende Fehler und Warnungen
+    \item Erstelle einen Zweig in deinem \itt{Fork} (mit \itt{source} als dem \texttt{main} Zweig deines \itt{Fork}s) und stoße  alle bearbeiteten \enquote{.tex} Dateien in diesen Zweig
+    \item Erstelle ein \itt{PR}, bei dem  \itt{base repository} auf \texttt{Ausblicksumwandler/langsolve-de}, \itt{base branch} auf \texttt{main}, \itt{head repository} auf  dein \itt{Fork}, und \itt{compare branch} auf den in deinem \itt{Fork} erstellten Zweig gesetzt ist. Füge angemessene Änderung erklärende Anmerkungen jedem \itt{PR} hinzu
+    \item Mach keine Sorgen über Dateiverdopplung in deinem Zweig, weil \bt{GitHub} automatisch alle Veränderungen berechnet, und nur die neuste Dateifassung im Zweig speichert
+    \item Gestatte die Wahl \itt{Allow maintainers to make changes} im \itt{PR} Zweig, um winzige nachträgliche Fehlerbehebungen zu vereinfachen
+\end{enumerate}
+Es gibt auch andere verschachtelte Weisen, indem man Änderungen im \texttt{main} Zweig auffordern kann, aber diese verdienen keine Erwähnung hier. Nachdem alle Änderungen überprüft sind, wird das \itt{PR} im \texttt{main} Zweig zusammengeführt, und der Löser ist damit erfolgreich aktualisiert.
+
+Die Seele einer Sprache verkörpert die Geschichte und Kultur all ihrer Muttersprachler/innen. Ob diese Seele weiterlebt, und falls ja, in welcher Form, sind Fragen, die den Betroffenen überlassen werden müssen. Ein verfluchter Geist (\textsanskrit{केतु})  darf diese Seele lediglich  mit einem Gehäuse versehen, da jemand, der nie beeinflusst ist, kann nirgendwo hingehören.
+
+\begin{center}
+\Large\textsanskrit{ओजस अमित सेवेकर} --- \texttt{langsolve-de}
+\end{center}
+Bildquelle: \itt{The academy's sashimi sword master} - \textkorean{사시미 한 자루로 아카데미를 씹어먹음}
+\end{document}

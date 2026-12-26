@@ -1,0 +1,123 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[left=2.5cm, right=2cm, top=2.5cm, bottom=3.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{polyglossia}
+\usepackage{fontspec}
+\usepackage[autostyle=true]{csquotes}
+\setdefaultlanguage{german}
+
+\defaultfontfeatures+{Path = fonts/, BoldFont=*-Bold, UprightFont=*-Regular, Extension = .ttf}
+\setmainfont{NotoSerif}[
+    Script = Latin,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+    Extension = .ttf
+]
+\setsansfont{NotoSans}[
+    Script = Latin,
+    ItalicFont = *-Italic,
+    Extension = .ttf
+]
+\setmonofont{NotoSansMono}[
+    Script = Latin
+]
+\newfontfamily\devanagarifont{NotoSansDevanagari}[
+    Script = Devanagari
+]
+\setlength{\parskip}{0.75em}
+\setlength{\parindent}{0pt}
+\definecolor{sampler}{rgb}{0.63, 0.79, 0.95}
+\definecolor{ruler}{rgb}{0.9, 0.6, 0.6}
+\definecolor{mathset}{rgb}{0.6, 0.9, 0.6}
+\newenvironment{example}{\def\FrameCommand{\colorbox{sampler}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+\newenvironment{syntax}{\def\FrameCommand{\colorbox{ruler}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+\newenvironment{setdef}{\def\FrameCommand{\colorbox{mathset}} \MakeFramed{\advance\hsize+\width}\begin{center}}{\end{center}\endMakeFramed}
+\begin{document}
+\tableofcontents\clearpage
+\section{\textsf{Eine taugliche LaTeX-Installierung}}
+Dieser Abschnitt dient nur den Menschen, die eine $10GB$ lokale \LaTeX-Installierung nicht einbauen wollen, und im Allgemeinen wollen nichts mit \TeX{} zu tun haben, als sie damit zu tun haben müssen. Für den Löser musst du trotzdem die \texttt{Nutzungsanweis- ungen} kompilieren lassen, nachdem du diese \texttt{Einbauanleitungen} durchliest. Alle \LaTeX{} Fachbegriffe in dieser Unterlage sind in den \texttt{Nutzungsanweisungen} erklärt, und sollen keine Furcht veranlassen.
+
+Eine vollständige \LaTeX-Installierung, wie \texttt{texlive} sie bereitstellt, enthält alles, was man je bezüglich \LaTeX{} brauchen könnte. Natürlich muss der Löser nach allem nicht zugreifen, um erstellt zu werden. Wären die unnötigen Teile der Installierung ausgeworfen, belegte die gekürzte Installierung ungefähr $4,4GB$ Speicherraum. Was man in Raum gewinnt, verliert er in der erhöhten Schwierigkeit, indem eine solche Installierung sich aufstellen lässt. Sei vernünftig über deine Wahl.
+
+\texttt{Texlive} bietet \LaTeX-Fassungen für \textit{Windows, Linux} als auch \textit{MacOS} an. Obwohl ich lediglich die \textit{Windows} Fassung geprüft habe, sind die benötigten Versammlungen (\textit{collections}) und Pakete unabhängig vom Betriebssystem. Der \texttt{texlive} Installateur bietet der Bequemlichkeit halber verschiedene Einbauarten (\textit{schemes}) Nutzern an, die aus  für bestimmte Zwecke geeigneten Voreinstellungen bestehen. Wir vernachlässigen die alle, und verwenden die \textit{custom} Einbauart, das heißt, wir stellen alles selber auf.
+
+Alle verwandten und abhängigen Pakete sind unter selbstständigen Versammlungen gebündelt, die am sinnvollsten sich als eine Einheit installieren lassen. Unter der \textit{custom} Einbauart können Versammlungen für die Grundinstallierung ausgewählt werden. Die erforderlichen Versammlungen lauten:
+\begin{setdef}
+    \begin{tabular}{c|c}
+        \textit{Name} & \textit{Beschreibung}\\\hline
+        \texttt{basic} & Wesentliche Programme und Dateien\\\hline
+        \texttt{latex} & \LaTeX{} Grundpakete\\\hline
+        \texttt{latexextra} & Zusätzliche \LaTeX{} Pakete\\\hline
+        \texttt{latexrecommended} & Empfohlene \LaTeX{} Pakete\\\hline
+        \texttt{pictures} & Abbildungen, Bilder, Zeichnungen
+    \end{tabular}
+\end{setdef}
+Wähl keine Sprachen aus: die bauen wir zusammen mit einigen anderen Versammlungen ein. Als \LaTeX{} erfolgreich eingebaut worden ist, lässt sich der Installateur schließen.
+
+Fortführung verlangt  \texttt{tlmgr}. Das ist ein Paketverwaltungswerkzeug und ermöglicht die einfache Hinzufügung oder Beseitigung von Paketen / Versammlungen nach der Grundinstallierung. \texttt{tlmgr} kann  in \textit{command prompt} oder \textit{powershell} durch die Zeile:
+\begin{syntax}
+    \texttt{tlmgr} (Befehl) (Zusatzeingabe) (Paket-/Versammlungsname)
+\end{syntax}
+aufgerufen werden. Ruf \texttt{tlmgr} mit \enquote{Befehl = install}, \enquote{Zusatzeingabe =} und Paket-/Versammlungsnamen wie folgt. Beachte darauf, dass jeder aufgeführte Versammlungsname  nach \texttt{collection-} steht:
+\begin{setdef}
+    Versammlungen:\\
+    \begin{tabular}{c|c}
+        \hline\textit{Name}& \textit{Beschreibung}\\\hline
+        \texttt{langchinese} & Chinesisch\\\hline
+        \texttt{langcyrillic} & kyrillische Schrift Verwertende\\\hline
+        \texttt{langenglish} & Englisch\\\hline
+        \texttt{langgerman} & Deutsch\\\hline
+        \texttt{langjapanese} & Japanisch\\\hline
+        \texttt{langkorean} & Koreanisch\\\hline
+        \texttt{langother} & restliche Sprachgruppen\\\hline
+    \end{tabular}\\ Pakete:\\ 
+        \texttt{ulem, latexmk, lua-calendrica}
+\end{setdef}
+Diese lassen sich gleichzeitig installieren, angenommen dass Leerzeichen zwischen deren Eigennamen bestehen:
+\begin{example}
+    \texttt{tlmgr install collection-langchinese collection-langother ulem}
+\end{example}
+Dieser Befehl installiert und stellt die genannten Versammlungen und Pakete auf. Mit der Gesamtaufstellung hätte dein Rechner alle benötigten Werkzeuge, um die \texttt{Nutz- ungsanweisungen} und den Löser aufbauen zu können.
+
+\textit{\textbf{Hinweis:}} Versammlungen für Chinesisch/Japanisch/Koreanisch ziehen die Versammlung \texttt{langcjk} mit, da sie davon abhängen. Nutzer/innen sollen diese Versammlung einfach vernachlässigen, weil deren Beseitigung Fehler bereitstellen würde.
+
+Vielleicht würden sich einige darüber wundern, warum so viele Sprachen für die Installierung überhaupt nötig sind. Der Grund: Ich habe den Löser zukunftsweisend und ohne Rücksicht auf Speicherraum schonende Installierungen erschafft, da dessen Größe sich im Laufe der Zeit sicherlich vergrößern wird. Bei einer gezielten Installierung müssen sowohl die \verb|\include| Zeile in \texttt{DEU.tex} als auch der \verb|\setotherlanguage| Befehl in \texttt{Paket.tex} auskommentiert werden, falls irgendwelche Sprachlösung unsichtbar sein soll, da die entsprechende Sprachversammlung nicht installiert worden wäre, was dann einen \texttt{polyglossia}-Fehler verursachen würde.
+
+Schriftbestimmungen können dazu dagelassen werden, weil \verb|\(schrift)font{}| von \texttt{fontspec} und nicht \texttt{polyglossia}-Sprachen abhängt.
+\section{\textsf{Kompilierung einer LaTeX-Datei}}
+Eine \LaTeX-Datei lässt sich im Rahmen dieses Lösers am besten auf drei Weisen kompilieren:
+\begin{enumerate}
+    \item Konsolenbefehle \item VS Code \item \TeX Studio
+\end{enumerate}
+\textbf{Konsolenbefehle} sind für Menschen, die einen gründlichen Umgang mit ihrem Rechner für herrliche Kunst halten. Dafür muss man entweder \textit{command prompt} oder \textit{powershell} eröffnen, und den Befehl:
+\begin{syntax}
+    \texttt{cd("(Dateiverzeichnis)")}
+\end{syntax}
+eingeben. Das Dateiverzeichnis soll  auf den  die zu kompilierende \enquote{.tex}-Datei enthaltenden Ordner hinweisen. Ein anschließender Aufruf von:
+\begin{example}
+    (latexkompilierer) (Zusatzeingabe) (Dateiname).tex
+\end{example}
+fängt  Kompilierung an. Falls Fehler auftreten, muss die Logdatei (.log) geprüft und alle Fehler behoben werden, wonach Kompilierung zu wiederholen ist. Dieses Verfahren lässt Nutzer/innen eine  Kompilierung lediglich durch die Konsole  ausführen. Ein Beispiel mit \texttt{lualatex} wäre:
+\begin{example}
+    \texttt{lualatex --shell-escape DEU.tex}
+\end{example}
+Ein zweites bequemeres  Werkzeug ist \texttt{latexmk}:
+\begin{example}
+    \texttt{latexmk -lualatex --shell-escape DEU.tex}
+\end{example}
+Diese schlichten Befehle eignen sich für Nutzer/innen, die den Löser lediglich verwenden wollen, und  kein Interesse daran haben, etwas dazu selber beizutragen.
+
+Eine \TeX-Quelldatei benötigt üblicherweise mehrere Kompilierungen (Durchfahrten), bevor daraus eine nützliche pdf-Datei entsteht. Der Grund dafür sind Sachen wie Querverweise, die sich in einer Durchfahrt nicht lösen lassen. \texttt{DEU.tex} erfordert zwei \enquote{lualatex} Durchfahrten,  und der/die Nutzer/in muss darüber wissen, da eine wenigere Durchfahrtenanzahl eine unvollständige und anscheinend gebrochene pdf-Datei erstellen würde. Falls \texttt{latexmk} eingesetzt ist, gibt es nichts mehr zu beachten, da die vonnötene Durchfahrtenanzahl automatisch berechnet und ausgeführt ist.
+
+\textbf{VS Code} ist ein Code-bearbeiter, der einen Mittelweg zwischen Verzierung und Nützlichkeit anbietet. Die \LaTeX{} Erweiterung stellt viele Werkzeuge zur Bearbeitung und Fehlerbehebung zur Verfügung, und lässt Nutzer/innen Quelldateien einfach durchfahren lassen. Hier gibt es Durchfahrtvoreinstellungen, die als \textit{Recipes} genannt sind, und die häufig verwendete Durchfahrtmuster umfassen. Zum Beispiel, \enquote{latexmk (lualatex)} ist mit einem einzigen Mausklick ausführbar. Trotz allem ist \textit{VS Code} ein Code-Bearbeiter, und weist einige Konsole ähnliche Eigenschaften auf.
+
+\textbf{\TeX Studio} ist eine grafische Benutzerschnittstelle, die insbesondere zur Bearbeitung und Durchfahren von \TeX-Quelldateien erstellt ist. Das ist die beste Lösung für jemanden, der/die den Löser sowohl nutzen als auch aktualisieren will, aber keine echte Fehlerbehebung selber machen will. Alles ist hier ordentlich gestaltet und anfängerfreundlich gemacht worden.
+
+Jedes Mal, unabhängig vom Durchfahrtverfahren, wenn die durch das \texttt{tikz}-Paket erstellten Vektorenbilder (im Ordner \enquote{\textit{figures}} gespeichert) geändert worden sind, muss die Hauptdatei \texttt{DEU.tex} mit \texttt{lualatex --shell-escape} durchfahren werden. Falls keine \texttt{tikz}-Bilder geändert waren, ist \texttt{--shell-escape} nicht nötig.
+\begin{center}
+    \devanagarifont{ओजस अमित सेवेकर} --- \texttt{langsolve-de}
+\end{center}
+\end{document}
