@@ -405,9 +405,9 @@ Dieser Formberechnung-Algorithmus gelingt bei Sprachgruppen: Bildhaft (ähnlich 
 \caption{TTW-form-Berechnungsalgorithmus}
 \label{fig:dettkwZ1}
 \end{figure}
-Die Einleitung von Matrixschreibweisen ist an dieser Stelle nötig geworden. Jede Matrix $\vm{A}$ hat Einzelzellen, nach denen durch (Reihe, Spalte) hingewiesen wird. Zum Beispiel, die an Reihe $3$ und Spalte $5$ liegende Zelle wird durch $\vm{A}(3,5)$ gekennzeichnet.
+Die Einleitung von Matrixschreibweisen ist an dieser Stelle nötig. Jede Matrix $\vm{A}$ hat Einzelzellen, nach denen durch (Reihe, Spalte) hingewiesen wird. Zum Beispiel, die an Reihe $3$ und Spalte $5$ liegende Zelle wird durch $\vm{A}(3,5)$ gekennzeichnet.
 
-Die Untermatrix einer $\vm{T}$-Zelle, die Formänderungen bezüglich Zählung und Gesprächsart beschreibt, ist $\vm{S}$. Die Gesamtheit aller Zellen einer Richtung werden durch \enquote{\texttt{:}} gekennzeichnet, was die Schreibweise der $i^{ten}$ Reihe und Spalte von $\vm{T}$ als $\vm{T}(i,:)$ beziehungsweise $\vm{T}(:,i)$ macht. Ähnlicherweise lassen sich Zellenreichweiten durch Ausdrücke wie $\vm{T}(4,3\leftrightarrow 4)$ für die $3^{te}$ bis $4^{te}$ Spalte einschließlich Beider in der $4^{ten}$ Reihe bestimmen. MATLAB-Benutzer können sich darüber freuen.
+Die Untermatrix einer $\vm{T}$-Zelle, die Formänderungen bezüglich Zählung und Gesprächsart beschreibt, ist $\vm{S}$. Die Gesamtheit aller Zellen einer Richtung werden durch \enquote{\texttt{:}} gekennzeichnet, was die Schreibweise der $i^{ten}$ Reihe und Spalte von $\vm{T}$ als $\vm{T}(i,:)$ beziehungsweise $\vm{T}(:,i)$ macht. Ähnlicherweise lassen sich Zellenreichweiten durch Ausdrücke wie $\vm{T}(4,3\leftrightarrow 4)$ für die $3^{te}$ bis $4^{te}$ Spalte einschließlich Beider in der $4^{ten}$ Reihe bestimmen. Zu guter Letzt gilt die Schreibweise $\vm{A}(:,:)=\vm{A}$. MATLAB-Benutzer können sich darüber freuen.
 
 Anhand dieser Schreibweise und \autoref{fig:dettkwZ1} lässt sich  eine bestimmte TTW-form als $\vm{S}[\vm{T}(a,t)](p,m)$ ausdrücken. Falls Höflichkeitsgrade zutreffend sind, muss die dritte Länge $h$, deren Wert den Höflichkeitsgrad bezeichnet, am Ende wie $(p,m,h)$ hinzugefügt werden. Der Grad $0$ ist am lockersten, während  jede folgende natürliche Zahl eine Erhöhung des Grades zeigt. Der höchste Höflichkeitsgrad eines Ausblicks wird durch $\mathbb{H}$ gekennzeichnet.
 
@@ -729,16 +729,16 @@ Dieser Begriff deutet auf die Zusammenbindung wiederholender Beschreibungen dess
 \begin{example}
     [Der Lehrer], [Der Politiker], [Der Mann] namens \textsanskrit{चाणक्य} (Canekia)
 \end{example}
-Nur eine [dieser Einheiten] sind vonnöten, und sie müssen wegen ihrer Gleichheit nach derselben $\vm{C}$-Zelle greifen. Zusammen bilden all solche Einheiten eine Einzeleinheit. Falls ein \texttt{Person} Fürwort ($\vm{P}[a,In,:](1,:,0\leftrightarrow\mathbb{H})$) zu vervielfachen  ist, tritt es immer als die erste Einheit auf:
+Nur eine [dieser Einheiten] ist vonnöten, und sie müssen wegen ihrer Gleichheit nach derselben $\vm{C}$-Zelle greifen. Zusammen bilden all solche Einheiten eine Einzeleinheit. Falls ein \texttt{Person} Fürwort ($\vm{P}[a,In,:]$) zu vervielfachen  ist, tritt es immer als die erste Einheit auf:
 \begin{example}
     \begin{tabular}{c|c}
-    [Wir], [Die deutsche Bevölkerung]\ldots & [Ihr], [Alte Ungeheuer]\ldots
+    [Wir], [Die deutsche Bevölkerung]\ldots & von [dir], [dem alten Ungeheuer]\ldots
     \end{tabular}
 \end{example}
-Vorsicht ist dabei zu beachten, da diese Einheiten etwas anders ohne das dazwischen liegende \itt{CoM} bedeuten würden. In diesem Fall verhält sich das vorliegende \texttt{Person} FW wie ein \texttt{Besitz} FW ($\vm{P}[a,De,:\{:,0\leftrightarrow\mathbb{H}\}](1,:)$), und es dürfen nur zwei Gesamteinheiten auftreten:
+Ohne das dazwischen liegende \itt{CoM}  wären diese Einheiten näher miteinander verbunden. In diesem Fall verhält sich das vorliegende \texttt{Person} FW wie ein \texttt{Besitz} FW ($\vm{P}[a,De,:\{:,:\}]$), und es dürfen nur zwei Gesamteinheiten auftreten:
 \begin{example}
     \begin{tabular}{c|c}
-    [Wir] [Deutschen]\ldots & [Du] [altes Ungeheuer]\ldots
+    für [uns] [Deutschen]\ldots & [Du] [altes Ungeheuer]\ldots
     \end{tabular}
 \end{example}
 \subsection{Über Einheiten}
@@ -1054,14 +1054,14 @@ Leidformen für Null-TTWer sind unmöglich, aber manche Ausblicke erlauben diese
 Nur die Vorgangsleidform gestattet solche Sätze, wenn überhaupt. %Ungenuge Untersuchungen - Nur Vorgangsleidform bei allem?
 
 Seltsam sind solche Sätze zu finden, und seltsamer wäre der Zustand, dass sie nützlich sind. Ihr Dasein muss aber bekannt sein, um mögliche Benutzungen erkennen, und Verwirrungen vermeiden zu können.
-\subsection{Uralte Überbliebsel}
-Alle Sprachen sind durch die Geschichte deren Sprechenden gefärbt, und wachsen mit ihnen auf. Einige sprachliche Regeln oder Wörter können im Lauf der Zeit geändert oder beseitigt werden, aber verharren trotzdem alte Überbliebsel in irgendwelcher Form, manchmal mit  anderen Bedeutungen als üblich. Das kann dazu führen, dass Menschen aus unterschiedlichen Sprachzeiträumen  einander schwer verstehen, oder sogar missverstehen. Die Größe eines Ausblicks wächst also uneingeschränkt im Verlauf der Zeit, und lässt sich deshalb nie einheitlich aneignen. Wegen dieser Gegebenheit ist eine Vertrautheitsebene von C2 \ut{unmöglich}, selbst wenn es um Einsprachige geht.
+\subsection{Uralte Überbleibsel}
+Alle Sprachen sind durch die Geschichte deren Sprechenden gefärbt, und wachsen mit ihnen auf. Einige sprachliche Regeln oder Wörter können im Lauf der Zeit geändert oder beseitigt werden, aber verharren trotzdem alte Überbleibsel in irgendwelcher Form, manchmal mit  anderen Bedeutungen als üblich. Das kann dazu führen, dass Menschen aus unterschiedlichen Sprachzeiträumen  einander schwer verstehen, oder sogar missverstehen. Die Größe eines Ausblicks wächst also uneingeschränkt im Verlauf der Zeit, und lässt sich deshalb nie einheitlich aneignen. Wegen dieser Gegebenheit ist eine Vertrautheitsebene von C2 \ut{unmöglich}, selbst wenn es um Einsprachige geht.
 
 Obschon alte Sprachzeiträume allmählich veralten, muss gewisse Rückverträglichkeit behalten werden. Zum Beispiel, ein/e japanisch-Lernende/r muss über seine zahlreichen  Fürwörter zumindest wissen, obwohl keine davon in Umgangsprache einzusetzen sind. Angemessene Erläuterungen sind durch die entsprechende Lösung zerstreut, während dieser Unterabschnitt alle einzigartigen nirgendwoanders hingehörenden Muster enthält.
 
-Besonders wichtig sind diese Überbliebsel für diejenigen, die die im Zielausblick geschriebene zeitliche Geschichte oder alten Schriften erforschen wollen. Ein gutes Beispiel im Deutschen: Schauspiel \enquote{Führer und Verführer}. Die darin verwendete Wortwahl ist heutzutage nicht üblich und veraltet, was deren Verständlichkeit deutlich  vermindert.
+Besonders wichtig sind diese Überbleibsel für diejenigen, die die im Zielausblick geschriebene zeitliche Geschichte oder alten Schriften erforschen wollen. Ein gutes Beispiel im Deutschen: Schauspiel \enquote{Führer und Verführer}. Die darin verwendete Wortwahl ist heutzutage nicht üblich und veraltet, was deren Verständlichkeit deutlich  vermindert.
 
-\bt{Das Gefüge endet hier}, aber dazu kommen  noch im jeweils nächsten Abschnitt zusätzliche Anmerkungen, Verweise, und die Namen allen, die bei der Lösungsentwicklung  einem Ausblick geholfen haben.
+\bt{Das Gefüge endet hier}, aber dazu kommen  noch im jeweils nächsten Abschnitt zusätzliche Anmerkungen, Verweise, und die Namen von allen, die bei der Lösungsentwicklung  einem Ausblick geholfen haben.
 \section{Abspann} \label{sec:deabnn}
 Mundarten entwickeln sich wegen räumlichen und zeitlichen Unterschieden, und besitzen entweder andere oder schlechte Aussprachen, die neue Wörter erschaffen. Manchmal verfügen diese auch über  nirgendwoanders zu sehende Eigenwörter, und lassen sich darum lediglich durch handverlesene und besondere sprachliche Tätigkeiten aneignen. Oft kennen sich Übersetzer und Lernstoffe auch an Mundarten nicht aus, und KI wird zur einzigen Unterstützung. Selbstverständlich ist es daher  eine schwierigere Aufgabe, Vertrautheit mit einer Mundart aufzubauen, über Beherrschung ganz zu schweigen.
 
